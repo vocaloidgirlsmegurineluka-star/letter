@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<title>Thiệp tình yêu</title>
+
+<style>
+body {
+  margin: 0;
+  height: 100vh;
+  background: linear-gradient(#ffd1dc, #ffe6f0);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  font-family: Arial;
+}
+
+/* Card */
+.card {
+  width: 320px;
+  height: 220px;
+  perspective: 1000px;
+  cursor: pointer;
+}
+
+.inner {
+  width: 100%;
+  height: 100%;
+  transition: transform 1.5s;
+  transform-style: preserve-3d;
+  position: relative;
+}
+
+.card.open .inner {
+  transform: rotateY(180deg);
+}
+
+.front, .back {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  border-radius: 12px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  backface-visibility: hidden;
+  box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+}
+
+.front {
+  background: #ff6f91;
+  color: white;
+  font-size: 20px;
+}
+
+.back {
+  background: white;
+  color: #e91e63;
+  transform: rotateY(180deg);
+  font-size: 28px;
+  font-weight: bold;
+}
+
+/* Hearts */
+.heart {
+  position: absolute;
+  color: red;
+  font-size: 20px;
+  animation: floatUp 4s linear infinite;
+}
+
+@keyframes floatUp {
+  0% {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-600px) scale(1.5);
+    opacity: 0;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="card" onclick="openCard(this)">
+  <div class="inner">
+    <div class="front">💌 Bấm để mở</div>
+    <div class="back">Anh yêu em ❤️</div>
+  </div>
+</div>
+
+<!-- Nhạc nền -->
+<audio id="music" loop>
+  <source src="https://www.bensound.com/bensound-music/bensound-love.mp3" type="audio/mp3">
+</audio>
+
+<script>
+function openCard(card) {
+  card.classList.toggle("open");
+
+  // bật nhạc
+  let music = document.getElementById("music");
+  music.play();
+
+  // tạo tim bay
+  setInterval(createHeart, 300);
+}
+
+function createHeart() {
+  const heart = document.createElement("div");
+  heart.classList.add("heart");
+  heart.innerHTML = "❤️";
+
+  heart.style.left = Math.random() * window.innerWidth + "px";
+  heart.style.bottom = "0px";
+
+  document.body.appendChild(heart);
+
+  setTimeout(() => {
+    heart.remove();
+  }, 4000);
+}
+</script>
+
+</body>
+</html>
